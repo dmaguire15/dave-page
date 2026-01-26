@@ -9,7 +9,7 @@ export async function GET() {
   return new NextResponse(new Uint8Array(fileBuffer), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': 'inline; filename="David Maguire Resume.pdf"',
+      'Content-Disposition': 'attachment; filename="David Maguire Resume.pdf"',
       'Cache-Control': 'no-cache',
     },
   });
