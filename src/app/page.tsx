@@ -1,7 +1,7 @@
 'use client'; 
 import React, { useState } from "react";
 import { Button } from "../components/ui/button";
-import { Brain, BrainCircuit, Cpu, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
+import { Brain, BrainCircuit, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
 
 
 export default function HomePage() {
@@ -46,26 +46,23 @@ export default function HomePage() {
           <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300">
             <div className="space-y-3 md:space-y-4 text-gray-300 leading-relaxed">
               <p className="text-base md:text-lg">
-                I&apos;m a passionate software engineer with over five years of professional experience 
-                building robust, scalable applications.
+                I&apos;m a software engineer with 3+ years of full-stack development experience,
+                specializing in C#/.NET, Azure cloud services, and data pipeline engineering.
               </p>
-              
+
               <p className="text-base md:text-lg">
-                I thrive on solving complex challenges and writing clean, maintainable code. 
-                Throughout my career, I&apos;ve specialized in developing enterprise applications, database-driven systems, 
-                and cloud-based automation tools that make a real impact.
+                I have a proven track record designing modular enterprise platforms, building
+                Azure Function Apps, and automating complex data workflows with Azure Data Factory.
               </p>
-              
+
               <p className="text-base md:text-lg">
-                What sets me apart is my commitment to continuous learning and embracing 
-                cutting-edge technologies. I&apos;m always eager to explore new frameworks, optimize existing systems, and 
-                leverage AI LLMs to enhance development workflows.
+                What sets me apart is my commitment to continuous learning and embracing
+                cutting-edge technologies. I&apos;m always eager to explore new frameworks, optimize
+                existing systems, and leverage AI tools to enhance development workflows.
               </p>
-              
-              <p className="text-base md:text-lg"> 
-                Whether it&apos;s architecting full-stack solutions, modernizing legacy systems, or collaborating with 
-                cross-functional teams, I bring both technical expertise and a 
-                problem-solving mindset to every project.
+
+              <p className="text-base md:text-lg">
+                I&apos;m actively seeking backend or full-stack roles and am open to relocation.
               </p>
             </div>
           </div> 
@@ -77,26 +74,7 @@ export default function HomePage() {
           <div className="bg-gray-800/50 rounded-xl p-2 backdrop-blur-sm border border-gray-700/50 hover:border-green-500/50 transition-all duration-300">
             <h3 className="text-lg md:text-xl font-bold text-green-300 mb-2 text-center">Experience</h3>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-green-400">5+</div>
-            </div>
-          </div>
-
-          {/* AI Section */}
-          <div className="bg-gray-800/50 rounded-xl p-4 backdrop-blur-sm border border-gray-700/50 hover:border-purple-500/50 transition-all duration-300">
-            <h3 className="text-lg md:text-xl font-bold text-purple-300 mb-2 text-center">AI / LLMs</h3>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-gray-300 text-sm">Claude Opus 4</span>
-                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-gray-300 text-sm">Claude Sonnet 4</span>
-                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-gray-300 text-sm">Gemini 2.5</span>
-                <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-              </div>
+              <div className="text-3xl md:text-4xl font-bold text-green-400">3+</div>
             </div>
           </div>
 
@@ -143,42 +121,48 @@ export default function HomePage() {
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Utilized AI LLMs, primarily <span className="text-orange-300 font-medium">Claude Opus 4</span> and <span className="text-orange-300 font-medium">Claude Sonnet 4</span>, to assist in development and documentation of codebases.</p>
+                  <p className="text-sm md:text-base">Leading architecture and development of a large-scale modular platform that consolidates ERP systems and ancillary applications into a unified solution built with <span className="text-blue-300 font-medium">Next.js</span> and a <span className="text-purple-300 font-medium">C# backend</span>, reducing cross-system data fragmentation and improving operational consistency across business units.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Developed a full-stack application using <span className="text-blue-300 font-medium">React, 
-                    JavaScript, and TypeScript</span> that supports OAuth authentication, collects user and API data via forms, stores it in structured SQL tables, 
-                    and displays it on personalized user dashboards.</p>
+                  <p className="text-sm md:text-base">Designed and built multiple <span className="text-purple-300 font-medium">C# Azure Function Apps</span> serving diverse operational needs, including encrypted GPG file decryption from SFTP sources, API-driven data transmission, and automated background processing tasks.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Maintained legacy code for enterprise web applications written in <span className="text-purple-300 font-medium">Angular and TypeScript</span>.</p>
+                  <p className="text-sm md:text-base">Engineered numerous <span className="text-blue-300 font-medium">Azure Data Factory</span> pipelines to automate complex data workflows — including SFTP file ingestion and transfer, file transformation and routing to SQL databases, hybrid pipeline logic combining file operations with API calls, and scheduled ETL processes.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Developed a deployable application using <span className="text-purple-300 font-medium">Windows Forms and C#</span> that aggregates files of different types from various server locations and compiles them into structured PDF packages.</p>
+                  <p className="text-sm md:text-base">Developed a full-stack <span className="text-blue-300 font-medium">React/TypeScript</span> application with OAuth authentication, dynamic form-based data collection, structured SQL storage, and personalized user dashboards.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Developed a <span className="text-purple-300 font-medium">C# Azure Function</span> to securely decrypt, process, and manipulate files from an SFTP directory, seamlessly transmitting the extracted data via API integrations.</p>
+                  <p className="text-sm md:text-base">Built a deployable <span className="text-purple-300 font-medium">Windows Forms (C#)</span> tool that aggregates multi-format files from distributed server locations and compiles them into structured PDF packages.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Created and maintained pipelines in <span className="text-blue-300 font-medium">Azure Data Factory</span>, 
-                  utilizing SQL and PowerShell scripts.</p>
+                  <p className="text-sm md:text-base">Built <span className="text-blue-300 font-medium">Power BI</span> financial reports leveraging SQL-sourced data to visualize spend, variance, and trend metrics for business stakeholders.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-blue-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Maintained and extended legacy enterprise web applications built with <span className="text-purple-300 font-medium">Angular and TypeScript</span>.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-blue-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Leveraged <span className="text-orange-300 font-medium">AI LLMs (primarily Claude)</span> to accelerate development, improve code documentation, and assist in architectural decision-making.</p>
                 </div>
               </div>
               
               {/* Tags */}
               <div className="flex flex-wrap gap-1 md:gap-2 mt-6">
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Next.js</span>
                 <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">React</span>
                 <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Azure</span>
                 <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">TypeScript</span>
                 <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">C#</span>
                 <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Angular</span>
-                <span className="bg-orange-600/20 text-orange-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Claude Opus</span>
-                <span className="bg-orange-600/20 text-orange-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Claude Sonnet</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Power BI</span>
+                <span className="bg-orange-600/20 text-orange-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Claude</span>
               </div>
             </div>
           </div>
@@ -200,27 +184,23 @@ export default function HomePage() {
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Developed a web application written in <span className="text-purple-300 font-medium">C# and ASP.NET</span> that generates and prints various order labels based on user-provided shipping numbers.</p>
+                  <p className="text-sm md:text-base">Designed an <span className="text-purple-300 font-medium">ASP.NET/C#</span> web application for generating and printing order labels from user-provided shipping numbers, integrated with a live SQL database.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Developed a <span className="text-blue-300 font-medium">database-driven</span> web application written in <span className="text-purple-300 font-medium">C# and ASP.NET</span> enabling employees to input information in a structured report format, as well as view, edit, and print previously created reports.</p>
+                  <p className="text-sm md:text-base">Built <span className="text-blue-300 font-medium">SSRS label reports</span> backed by parameterized SQL datasets, enforcing consistent formatting and printing standards across departments.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Maintained essential <span className="text-green-300 font-medium">IT infrastructure</span> including desktops, servers, email systems, security tools, and company databases.</p>
+                  <p className="text-sm md:text-base">Developed a full <span className="text-blue-300 font-medium">database-driven</span> web application enabling employees to input, view, edit, and produce structured reports.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Performed a company-wide email server transfer from <span className="text-green-300 font-medium">Intermedia to Microsoft 365</span>.</p>
+                  <p className="text-sm md:text-base">Executed a company-wide email server migration from <span className="text-green-300 font-medium">Intermedia to Microsoft 365</span>, coordinating a zero-downtime cutover.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Implemented <span className="text-red-300 font-medium">security measures</span> to protect sensitive data and ensure compliance with industry standards.</p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Provided <span className="text-green-300 font-medium">technical support and training</span> to employees, enhancing their proficiency with software and hardware.</p>
+                  <p className="text-sm md:text-base">Maintained critical <span className="text-green-300 font-medium">IT infrastructure</span> including servers, desktops, email systems, security tooling, and company databases.</p>
                 </div>
               </div>
 
@@ -228,10 +208,10 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-1 md:gap-2 mt-6">
                 <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">C#</span>
                 <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">ASP.NET</span>
-                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Database Management</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">SSRS</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">SQL</span>
                 <span className="bg-green-600/20 text-green-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Microsoft 365</span>
                 <span className="bg-green-600/20 text-green-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">IT Infrastructure</span>
-                <span className="bg-red-600/20 text-red-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Security</span>
               </div>
             </div>
           </div>
@@ -403,42 +383,54 @@ export default function HomePage() {
       </div>
     </section>
 
-    {/* AI/LLMs */}
-    <section className="max-w-4xl mx-auto py-6 px-4 md:py-8 md:px-12">
-      <h2 className="text-2xl md:text-3xl font-semibold mb-6 md:mb-8 text-center">AI & LLMs</h2>
-      
-      <div className="bg-gradient-to-r from-purple-800/30 to-blue-800/30 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-purple-500/20">
-        <div className="grid grid-cols-2 md:flex md:flex-wrap gap-6 md:gap-8 justify-center">
-          <div className="flex flex-col items-center group">
-            <div className="bg-green-500/20 rounded-full p-3 md:p-4 mb-3 group-hover:bg-green-500/30 transition-colors">
-              <Brain className="w-6 h-6 md:w-8 md:h-8 text-green-400 group-hover:scale-110 transition-transform" />
-            </div>
-            <span className="text-base md:text-lg font-semibold text-green-300">GPT-5</span>
-            <span className="text-xs md:text-sm text-gray-400">OpenAI</span>
-          </div>
+    {/* Projects */}
+    <section className="max-w-6xl mx-auto py-4 px-4">
+      <h2 className="text-2xl md:text-3xl font-semibold mb-8 md:mb-12 text-center">Projects</h2>
 
-          <div className="flex flex-col items-center group">
-            <div className="bg-blue-500/20 rounded-full p-3 md:p-4 mb-3 group-hover:bg-blue-500/30 transition-colors">
-              <Cpu className="w-6 h-6 md:w-8 md:h-8 text-blue-400 group-hover:scale-110 transition-transform" />
-            </div>
-            <span className="text-base md:text-lg font-semibold text-blue-300">Claude Sonnet 4</span>
-            <span className="text-xs md:text-sm text-gray-400">Anthropic</span>
-          </div>
+      <div className="relative">
+        <div className="space-y-8 md:space-y-12">
+          {/* Job Aggregator */}
+          <div className="relative">
+            <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50 hover:border-green-500/50 transition-all duration-300">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+                <div>
+                  <h3 className="text-xl md:text-2xl font-bold text-green-300 mb-1">Job Aggregator Application</h3>
+                  <h4 className="text-lg md:text-xl text-gray-300 mb-2">Python</h4>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <span className="bg-yellow-600/20 text-yellow-300 px-3 py-1 rounded-full text-sm font-medium">In Development</span>
+                </div>
+              </div>
 
-          <div className="flex flex-col items-center group">
-            <div className="bg-orange-500/20 rounded-full p-3 md:p-4 mb-3 group-hover:bg-orange-500/30 transition-colors">
-              <BrainCircuit className="w-6 h-6 md:w-8 md:h-8 text-orange-400 group-hover:scale-110 transition-transform" />
-            </div>
-            <span className="text-base md:text-lg font-semibold text-orange-300">Claude Opus 4</span>
-            <span className="text-xs md:text-sm text-gray-400">Anthropic</span>
-          </div>
+              <div className="space-y-3 text-gray-300">
+                <div className="flex items-start space-x-3">
+                  <span className="text-green-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Architected an async Python pipeline that scrapes and normalizes <span className="text-green-300 font-medium">700K+ job listings</span> from 18 ATS platforms (Workday, Greenhouse, Lever, etc.) using aiohttp with rate limiting, pagination, and per-job detail fetching.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-green-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Built an automated company discovery system that queries Wikidata and the YC API, then scans over <span className="text-green-300 font-medium">50K company websites</span> for ATS career page links using regex pattern matching, growing the company database from 1,000 to <span className="text-green-300 font-medium">4,700+ companies</span>.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-green-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Designed salary extraction and location parsing modules that pull structured data from unstructured job descriptions, achieving <span className="text-green-300 font-medium">48-60% salary coverage</span> across major platforms.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-green-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Built a <span className="text-blue-300 font-medium">React/TypeScript</span> frontend with an Express.js API layer for searching and filtering results, backed by <span className="text-blue-300 font-medium">PostgreSQL</span> with deduplication.</p>
+                </div>
+              </div>
 
-          <div className="flex flex-col items-center group">
-            <div className="bg-purple-500/20 rounded-full p-3 md:p-4 mb-3 group-hover:bg-purple-500/30 transition-colors">
-              <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-purple-400 group-hover:scale-110 transition-transform" />
+              {/* Tags */}
+              <div className="flex flex-wrap gap-1 md:gap-2 mt-6">
+                <span className="bg-green-600/20 text-green-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Python</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">React</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">TypeScript</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Express.js</span>
+                <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">PostgreSQL</span>
+                <span className="bg-green-600/20 text-green-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">aiohttp</span>
+              </div>
             </div>
-            <span className="text-base md:text-lg font-semibold text-purple-300">Gemini 2.5</span>
-            <span className="text-xs md:text-sm text-gray-400">Google</span>
           </div>
         </div>
       </div>
@@ -447,8 +439,8 @@ export default function HomePage() {
     {/* Technical Skills */}
     <section className="max-w-6xl mx-auto py-6 px-4 md:py-8">
       <h2 className="text-2xl md:text-3xl font-semibold mb-6 md:mb-8 text-center">Technical Skills</h2>
-      
-      <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+
+      <div className="grid md:grid-cols-2 gap-6 md:gap-8">
         {/* Languages */}
         <div className="bg-gray-800/50 rounded-xl p-4 md:p-6 backdrop-blur-sm">
           <h3 className="text-lg md:text-xl font-bold mb-4 text-center text-purple-300">Languages</h3>
@@ -458,6 +450,10 @@ export default function HomePage() {
               <span className="text-xs md:text-sm">C#</span>
             </div>
             <div className="flex flex-col items-center group">
+              <span title="Python" className="devicon-python-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
+              <span className="text-xs md:text-sm">Python</span>
+            </div>
+            <div className="flex flex-col items-center group">
               <span title="JavaScript" className="devicon-javascript-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
               <span className="text-xs md:text-sm">JavaScript</span>
             </div>
@@ -465,16 +461,24 @@ export default function HomePage() {
               <span title="TypeScript" className="devicon-typescript-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
               <span className="text-xs md:text-sm">TypeScript</span>
             </div>
+            <div className="flex flex-col items-center group">
+              <span title="SQL" className="devicon-azuresqldatabase-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
+              <span className="text-xs md:text-sm">SQL</span>
+            </div>
           </div>
         </div>
 
         {/* Frameworks */}
         <div className="bg-gray-800/50 rounded-xl p-4 md:p-6 backdrop-blur-sm">
           <h3 className="text-lg md:text-xl font-bold mb-4 text-center text-blue-300">Frameworks</h3>
-          <div className="grid grid-cols-2 gap-2 md:flex md:flex-wrap md:gap-4 md:justify-center">
+          <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:gap-4 md:justify-center">
             <div className="flex flex-col items-center group">
               <span title="React" className="devicon-react-original text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
               <span className="text-xs md:text-sm">React</span>
+            </div>
+            <div className="flex flex-col items-center group">
+              <span title="Next.js" className="devicon-nextjs-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
+              <span className="text-xs md:text-sm">Next.js</span>
             </div>
             <div className="flex flex-col items-center group">
               <span title="Node.js" className="devicon-nodejs-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
@@ -510,6 +514,25 @@ export default function HomePage() {
             <div className="flex flex-col items-center group">
               <span title="Visual Studio" className="devicon-visualstudio-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
               <span className="text-xs md:text-sm">VS</span>
+            </div>
+          </div>
+        </div>
+
+        {/* AI & LLMs */}
+        <div className="bg-gray-800/50 rounded-xl p-4 md:p-6 backdrop-blur-sm">
+          <h3 className="text-lg md:text-xl font-bold mb-4 text-center text-orange-300">AI & LLMs</h3>
+          <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:gap-4 md:justify-center">
+            <div className="flex flex-col items-center group">
+              <BrainCircuit className="w-7 h-7 md:w-10 md:h-10 mb-2 text-orange-400 group-hover:scale-110 transition-transform" />
+              <span className="text-xs md:text-sm">Claude</span>
+            </div>
+            <div className="flex flex-col items-center group">
+              <Brain className="w-7 h-7 md:w-10 md:h-10 mb-2 text-green-400 group-hover:scale-110 transition-transform" />
+              <span className="text-xs md:text-sm">GPT</span>
+            </div>
+            <div className="flex flex-col items-center group">
+              <Sparkles className="w-7 h-7 md:w-10 md:h-10 mb-2 text-purple-400 group-hover:scale-110 transition-transform" />
+              <span className="text-xs md:text-sm">Gemini</span>
             </div>
           </div>
         </div>
