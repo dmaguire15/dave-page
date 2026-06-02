@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { getProjectBySlug, getAllProjectSlugs } from '@/data/projects';
 import { StatCard } from '@/components/ui/stat-card';
 import { cn } from '@/lib/utils';
@@ -38,6 +38,10 @@ export default async function ProjectCaseStudyPage({
     gray: 'bg-gray-600/20 text-gray-300',
   };
 
+  const liveHost = project.liveUrl
+    ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : null;
+
   return (
     <main className="min-h-screen bg-gradient-to-t from-purple-900 via-indigo-800 to-black text-white">
       <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
@@ -63,13 +67,27 @@ export default async function ProjectCaseStudyPage({
               {project.status}
             </span>
           </div>
-          <p className="text-lg md:text-xl text-gray-300">
+          <p className="text-lg md:text-xl text-gray-300 mb-6">
             {project.shortDescription}
           </p>
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-gray-900 font-semibold text-base md:text-lg px-6 py-3 rounded-lg transition-colors group"
+            >
+              Visit Live App
+              <span className="text-gray-900/70 font-normal text-sm md:text-base">
+                {liveHost}
+              </span>
+              <ExternalLink className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          )}
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-12">
           {project.stats.map((stat) => (
             <StatCard
               key={stat.label}

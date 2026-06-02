@@ -1,8 +1,7 @@
 import React from 'react';
-import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { StatCard } from '@/components/ui/stat-card';
-import { ArrowRight } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import type { Project } from '@/data/projects';
 
 interface ProjectCardProps {
@@ -58,7 +57,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </p>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-6">
           {project.stats.map((stat) => (
             <StatCard
               key={stat.label}
@@ -85,14 +84,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
           ))}
         </div>
 
-        {/* Case Study Link */}
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-2 text-green-400 hover:text-green-300 font-medium text-sm md:text-base transition-colors group"
-        >
-          Read Case Study
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </Link>
+        {/* CTAs */}
+        <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-gray-900 font-semibold text-sm md:text-base px-5 py-2.5 rounded-lg transition-colors group"
+            >
+              Visit Live App
+              <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );

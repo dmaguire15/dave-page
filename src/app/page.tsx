@@ -47,7 +47,7 @@ export default function HomePage() {
           <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300">
             <div className="space-y-3 md:space-y-4 text-gray-300 leading-relaxed">
               <p className="text-base md:text-lg">
-                I&apos;m a software engineer with 3+ years of full-stack development experience,
+                I&apos;m a software engineer with 4+ years of full-stack development experience,
                 specializing in C#/.NET, Azure cloud services, and data pipeline engineering.
               </p>
 
@@ -75,7 +75,7 @@ export default function HomePage() {
           <div className="bg-gray-800/50 rounded-xl p-2 backdrop-blur-sm border border-gray-700/50 hover:border-green-500/50 transition-all duration-300">
             <h3 className="text-lg md:text-xl font-bold text-green-300 mb-2 text-center">Experience</h3>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-green-400">3+</div>
+              <div className="text-3xl md:text-4xl font-bold text-green-400">4+</div>
             </div>
           </div>
 
