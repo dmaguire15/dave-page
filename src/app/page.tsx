@@ -2,6 +2,8 @@
 import React, { useState } from "react";
 import { Button } from "../components/ui/button";
 import { Brain, BrainCircuit, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
+import { projects } from "@/data/projects";
+import { ProjectCard } from "@/components/projects/project-card";
 
 
 export default function HomePage() {
@@ -9,9 +11,8 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-t from-purple-900 via-indigo-800 to-black text-white">
-      <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" /> 
       {/* Main Section */}
-      <section className="flex flex-col items-center justify-center text-center py-8 px-4 space-y-4 md:py-10 md:space-y-6">
+      <section id="hero" className="flex flex-col items-center justify-center text-center py-8 px-4 space-y-4 md:py-10 md:space-y-6">
         {/* Profile Photo */}
         <img
           src="/davepic.png"
@@ -37,7 +38,7 @@ export default function HomePage() {
       </section>
 
 
-    <section className="max-w-6xl mx-auto py-8 px-4 md:py-12">
+    <section id="about" className="max-w-6xl mx-auto py-8 px-4 md:py-12 scroll-mt-20">
       <h2 className="text-2xl md:text-3xl font-semibold mb-8 md:mb-12 text-center">About Me</h2>
       
       <div className="grid lg:grid-cols-3 gap-6 md:gap-8">
@@ -46,7 +47,7 @@ export default function HomePage() {
           <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300">
             <div className="space-y-3 md:space-y-4 text-gray-300 leading-relaxed">
               <p className="text-base md:text-lg">
-                I&apos;m a software engineer with 3+ years of full-stack development experience,
+                I&apos;m a software engineer with 4+ years of full-stack development experience,
                 specializing in C#/.NET, Azure cloud services, and data pipeline engineering.
               </p>
 
@@ -74,7 +75,7 @@ export default function HomePage() {
           <div className="bg-gray-800/50 rounded-xl p-2 backdrop-blur-sm border border-gray-700/50 hover:border-green-500/50 transition-all duration-300">
             <h3 className="text-lg md:text-xl font-bold text-green-300 mb-2 text-center">Experience</h3>
             <div className="text-center">
-              <div className="text-3xl md:text-4xl font-bold text-green-400">3+</div>
+              <div className="text-3xl md:text-4xl font-bold text-green-400">4+</div>
             </div>
           </div>
 
@@ -97,7 +98,7 @@ export default function HomePage() {
     </section>
 
       {/* Experience */}
-    <section className="max-w-6xl mx-auto py-4 px-4">
+    <section id="experience" className="max-w-6xl mx-auto py-4 px-4 scroll-mt-20">
       <h2 className="text-2xl md:text-3xl font-semibold mb-8 md:mb-12 text-center">Professional Experience</h2>
       
       <div className="relative">
@@ -384,60 +385,18 @@ export default function HomePage() {
     </section>
 
     {/* Projects */}
-    <section className="max-w-6xl mx-auto py-4 px-4">
+    <section id="projects" className="max-w-6xl mx-auto py-4 px-4 scroll-mt-20">
       <h2 className="text-2xl md:text-3xl font-semibold mb-8 md:mb-12 text-center">Projects</h2>
 
-      <div className="relative">
-        <div className="space-y-8 md:space-y-12">
-          {/* Job Aggregator */}
-          <div className="relative">
-            <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50 hover:border-green-500/50 transition-all duration-300">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
-                <div>
-                  <h3 className="text-xl md:text-2xl font-bold text-green-300 mb-1">Job Aggregator Application</h3>
-                  <h4 className="text-lg md:text-xl text-gray-300 mb-2">Python</h4>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className="bg-yellow-600/20 text-yellow-300 px-3 py-1 rounded-full text-sm font-medium">In Development</span>
-                </div>
-              </div>
-
-              <div className="space-y-3 text-gray-300">
-                <div className="flex items-start space-x-3">
-                  <span className="text-green-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Architected an async Python pipeline that scrapes and normalizes <span className="text-green-300 font-medium">700K+ job listings</span> from 18 ATS platforms (Workday, Greenhouse, Lever, etc.) using aiohttp with rate limiting, pagination, and per-job detail fetching.</p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <span className="text-green-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Built an automated company discovery system that queries Wikidata and the YC API, then scans over <span className="text-green-300 font-medium">50K company websites</span> for ATS career page links using regex pattern matching, growing the company database from 1,000 to <span className="text-green-300 font-medium">4,700+ companies</span>.</p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <span className="text-green-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Designed salary extraction and location parsing modules that pull structured data from unstructured job descriptions, achieving <span className="text-green-300 font-medium">48-60% salary coverage</span> across major platforms.</p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <span className="text-green-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Built a <span className="text-blue-300 font-medium">React/TypeScript</span> frontend with an Express.js API layer for searching and filtering results, backed by <span className="text-blue-300 font-medium">PostgreSQL</span> with deduplication.</p>
-                </div>
-              </div>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1 md:gap-2 mt-6">
-                <span className="bg-green-600/20 text-green-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Python</span>
-                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">React</span>
-                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">TypeScript</span>
-                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Express.js</span>
-                <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">PostgreSQL</span>
-                <span className="bg-green-600/20 text-green-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">aiohttp</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="space-y-8 md:space-y-12">
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
       </div>
     </section>
 
     {/* Technical Skills */}
-    <section className="max-w-6xl mx-auto py-6 px-4 md:py-8">
+    <section id="skills" className="max-w-6xl mx-auto py-6 px-4 md:py-8 scroll-mt-20">
       <h2 className="text-2xl md:text-3xl font-semibold mb-6 md:mb-8 text-center">Technical Skills</h2>
 
       <div className="grid md:grid-cols-2 gap-6 md:gap-8">
@@ -541,7 +500,7 @@ export default function HomePage() {
 
 
     {/* Contact */}
-    <section className="text-center py-12 px-4 md:py-16 bg-gray-900">
+    <section id="contact" className="text-center py-12 px-4 md:py-16 bg-gray-900 scroll-mt-20">
       <h2 className="text-2xl md:text-3xl font-semibold mb-4">Contact</h2>
       <p className="mb-6 max-w-4xl mx-auto text-sm md:text-base leading-relaxed">Whether you&apos;re interested in collaborating on a project, have a question about my work, or just want to talk tech, feel free to reach out! 
         I&apos;m always open to new opportunities and conversations in the world of software engineering.</p>
