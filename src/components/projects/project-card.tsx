@@ -1,6 +1,6 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { StatCard } from '@/components/ui/stat-card';
+import { ProjectStats } from '@/components/projects/project-stats';
 import { ExternalLink } from 'lucide-react';
 import type { Project } from '@/data/projects';
 
@@ -57,16 +57,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </p>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-6">
-          {project.stats.map((stat) => (
-            <StatCard
-              key={stat.label}
-              value={stat.value}
-              suffix={stat.suffix}
-              label={stat.label}
-              className="p-3 md:p-4"
-            />
-          ))}
+        <div className="mb-6">
+          <ProjectStats project={project} cardClassName="p-3 md:p-4" />
         </div>
 
         {/* Tech Tags */}

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { getProjectBySlug, getAllProjectSlugs } from '@/data/projects';
-import { StatCard } from '@/components/ui/stat-card';
+import { ProjectStats } from '@/components/projects/project-stats';
 import { cn } from '@/lib/utils';
 
 export function generateStaticParams() {
@@ -87,15 +87,8 @@ export default async function ProjectCaseStudyPage({
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 mb-12">
-          {project.stats.map((stat) => (
-            <StatCard
-              key={stat.label}
-              value={stat.value}
-              suffix={stat.suffix}
-              label={stat.label}
-            />
-          ))}
+        <div className="mb-12">
+          <ProjectStats project={project} />
         </div>
 
         {/* Case Study Content */}

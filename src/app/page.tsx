@@ -122,15 +122,15 @@ export default function HomePage() {
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Leading architecture and development of a large-scale modular platform that consolidates ERP systems and ancillary applications into a unified solution built with <span className="text-blue-300 font-medium">Next.js</span> and a <span className="text-purple-300 font-medium">C# backend</span>, reducing cross-system data fragmentation and improving operational consistency across business units.</p>
+                  <p className="text-sm md:text-base">Leading architecture and development of a large-scale modular platform that consolidates ERP systems and ancillary applications into a unified solution built with <span className="text-blue-300 font-medium">Next.js</span> and a <span className="text-purple-300 font-medium">C# backend</span>, serving hundreds of users across business units while reducing cross-system data fragmentation and improving operational consistency.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Designed and built multiple <span className="text-purple-300 font-medium">C# Azure Function Apps</span> serving diverse operational needs, including encrypted GPG file decryption from SFTP sources, API-driven data transmission, and automated background processing tasks.</p>
+                  <p className="text-sm md:text-base">Designed and built <span className="text-purple-300 font-medium">3+ C# Azure Function Apps</span> serving diverse operational needs, including encrypted GPG file decryption from SFTP sources, API-driven data transmission, and automated background processing tasks.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Engineered numerous <span className="text-blue-300 font-medium">Azure Data Factory</span> pipelines to automate complex data workflows — including SFTP file ingestion and transfer, file transformation and routing to SQL databases, hybrid pipeline logic combining file operations with API calls, and scheduled ETL processes.</p>
+                  <p className="text-sm md:text-base">Engineered <span className="text-blue-300 font-medium">50+ Azure Data Factory</span> pipelines to automate complex data workflows — including SFTP file ingestion and transfer, file transformation and routing to SQL databases, hybrid pipeline logic combining file operations with API calls, and scheduled ETL processes.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
@@ -185,23 +185,27 @@ export default function HomePage() {
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Designed an <span className="text-purple-300 font-medium">ASP.NET/C#</span> web application for generating and printing order labels from user-provided shipping numbers, integrated with a live SQL database.</p>
+                  <p className="text-sm md:text-base"><span className="text-green-300 font-medium">Sole IT and development resource</span> — owned all infrastructure (servers, email, security tooling, and company databases) while building production applications from scratch that remain in daily use today.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Built <span className="text-blue-300 font-medium">SSRS label reports</span> backed by parameterized SQL datasets, enforcing consistent formatting and printing standards across departments.</p>
+                  <p className="text-sm md:text-base">Independently <span className="text-red-300 font-medium">contained a ransomware attack</span> as the only IT staff on-site, restoring all company data from <span className="text-green-300 font-medium">Datto</span> backups with zero permanent loss, then replaced legacy McAfee endpoint protection with <span className="text-red-300 font-medium">CrowdStrike</span>.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Developed a full <span className="text-blue-300 font-medium">database-driven</span> web application enabling employees to input, view, edit, and produce structured reports.</p>
+                  <p className="text-sm md:text-base">Built an <span className="text-purple-300 font-medium">ASP.NET/C#</span> application automating end-to-end product labeling: it queried the <span className="text-blue-300 font-medium">Macola ERP</span> for each order&apos;s required labels, fed the parameters into matching SSRS reports, and auto-routed every label to the correct printer (of 8–10) by dimension.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Executed a company-wide email server migration from <span className="text-green-300 font-medium">Intermedia to Microsoft 365</span>, coordinating a zero-downtime cutover.</p>
+                  <p className="text-sm md:text-base">Reproduced <span className="text-blue-300 font-medium">50+ label types</span> as parameterized SSRS reports backed by SQL datasets, replacing a fully manual workflow and enforcing consistent formatting across departments.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Maintained critical <span className="text-green-300 font-medium">IT infrastructure</span> including servers, desktops, email systems, security tooling, and company databases.</p>
+                  <p className="text-sm md:text-base">Digitized a paper-based <span className="text-blue-300 font-medium">Engineering Change Order (ECO)</span> process into a C#/SQL web application, eliminating physical filing and enabling structured input, editing, and reporting.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-purple-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Executed a zero-downtime, company-wide email migration from <span className="text-green-300 font-medium">Intermedia to Microsoft 365</span>.</p>
                 </div>
               </div>
 
@@ -211,6 +215,9 @@ export default function HomePage() {
                 <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">ASP.NET</span>
                 <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">SSRS</span>
                 <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">SQL</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Macola ERP</span>
+                <span className="bg-red-600/20 text-red-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Incident Response</span>
+                <span className="bg-red-600/20 text-red-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">CrowdStrike</span>
                 <span className="bg-green-600/20 text-green-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Microsoft 365</span>
                 <span className="bg-green-600/20 text-green-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">IT Infrastructure</span>
               </div>
@@ -465,6 +472,10 @@ export default function HomePage() {
             <div className="flex flex-col items-center group">
               <span title="SQL Server" className="devicon-azuresqldatabase-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
               <span className="text-xs md:text-sm">SQL Server</span>
+            </div>
+            <div className="flex flex-col items-center group">
+              <span title="PostgreSQL" className="devicon-postgresql-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
+              <span className="text-xs md:text-sm">PostgreSQL</span>
             </div>
             <div className="flex flex-col items-center group">
               <span title="Git" className="devicon-git-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>

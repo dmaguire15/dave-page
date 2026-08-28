@@ -38,6 +38,16 @@ export function useCountUp({ end, duration = 1500 }: UseCountUpOptions) {
     rafRef.current = requestAnimationFrame(animate);
   }, [end, duration]);
 
+  // The end value can change after the animation has already run — the Atlas
+  // project stats arrive from the API after mount. Snap straight to the new
+  // number rather than replaying the count from zero, which reads as a glitch.
+  useEffect(() => {
+    if (!hasStarted.current) return;
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    setCount(end);
+    setIsComplete(true);
+  }, [end]);
+
   useEffect(() => {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
