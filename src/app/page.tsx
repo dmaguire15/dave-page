@@ -47,19 +47,23 @@ export default function HomePage() {
           <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300">
             <div className="space-y-3 md:space-y-4 text-gray-300 leading-relaxed">
               <p className="text-base md:text-lg">
-                I&apos;m a software engineer with 4+ years of full-stack development experience,
-                specializing in C#/.NET, Azure cloud services, and data pipeline engineering.
+                I&apos;m a full-stack software engineer with 4+ years building applications,
+                data pipelines, and integrations across C#/.NET, Python, and TypeScript,
+                mostly on Azure and SQL Server.
               </p>
 
               <p className="text-base md:text-lg">
-                I have a proven track record designing modular enterprise platforms, building
-                Azure Function Apps, and automating complex data workflows with Azure Data Factory.
+                At LAZ Parking I built and maintain the daily pipelines that carry files from
+                11 external partners into downstream systems, lead the architecture of a modular
+                enterprise platform used by hundreds of employees, and have engineered 50+
+                Azure Data Factory pipelines moving revenue and operational data into reporting.
               </p>
 
               <p className="text-base md:text-lg">
-                What sets me apart is my commitment to continuous learning and embracing
-                cutting-edge technologies. I&apos;m always eager to explore new frameworks, optimize
-                existing systems, and leverage AI tools to enhance development workflows.
+                On my own time I build and run Atlas Openings, a live product that reads about
+                two million job postings straight from employers&apos; own career pages. It is
+                where I work in Python and PostgreSQL, and where I build with the Claude API
+                and Claude Code every day.
               </p>
 
               <p className="text-base md:text-lg">
@@ -122,48 +126,71 @@ export default function HomePage() {
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Leading architecture and development of a large-scale modular platform that consolidates ERP systems and ancillary applications into a unified solution built with <span className="text-blue-300 font-medium">Next.js</span> and a <span className="text-purple-300 font-medium">C# backend</span>, serving hundreds of users across business units while reducing cross-system data fragmentation and improving operational consistency.</p>
+                  <p className="text-sm md:text-base">Built and maintain the daily bank data integration pipelines behind the company&apos;s financial close: BAI2 statement files from <span className="text-blue-300 font-medium">9 banking partners</span> plus <span className="text-blue-300 font-medium">2 lockbox remittance feeds</span>, retrieved over SFTP, GPG-decrypted by a <span className="text-purple-300 font-medium">C# Azure Function</span>, transformed, and delivered to BlackLine&apos;s SFTP for account reconciliation. This replaced manual per-bank retrieval and file handling with an automated feed that the finance team depends on daily.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Designed and built <span className="text-purple-300 font-medium">3+ C# Azure Function Apps</span> serving diverse operational needs, including encrypted GPG file decryption from SFTP sources, API-driven data transmission, and automated background processing tasks.</p>
+                  <p className="text-sm md:text-base">Built a <span className="text-purple-300 font-medium">.NET 8 Azure Functions</span> service that posts BlackLine lockbox payments into Zuora and Business Central. It runs about <span className="text-blue-300 font-medium">2,400 customer accounts</span> as parallel tasks bounded by SemaphoreSlim and Task.WhenAll, keeps each account serial to avoid Zuora lock contention, and uses idempotency keys, retries with backoff and jitter, and a shared resilient HttpClient. A file that needed 30+ minutes and timed out at Azure&apos;s 230-second limit now finishes in <span className="text-blue-300 font-medium">about two minutes</span>.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Engineered <span className="text-blue-300 font-medium">50+ Azure Data Factory</span> pipelines to automate complex data workflows — including SFTP file ingestion and transfer, file transformation and routing to SQL databases, hybrid pipeline logic combining file operations with API calls, and scheduled ETL processes.</p>
+                  <p className="text-sm md:text-base">Lead architect and developer of a modular enterprise platform (<span className="text-blue-300 font-medium">Next.js</span> front end, <span className="text-purple-300 font-medium">C#/.NET</span> REST APIs, SQL Server) that consolidated multiple internal systems, including 3+ legacy Angular and .NET applications, into a single solution used by <span className="text-blue-300 font-medium">hundreds of employees</span> across the business. Designed its n-tier structure and role-based permission model, with sign-in through Microsoft Entra ID (OpenID Connect) and messaging over Azure Service Bus. It replaced duplicated entry and cross-system reconciliation with one authoritative source of data.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Developed a full-stack <span className="text-blue-300 font-medium">React/TypeScript</span> application with OAuth authentication, dynamic form-based data collection, structured SQL storage, and personalized user dashboards.</p>
+                  <p className="text-sm md:text-base">Engineered <span className="text-blue-300 font-medium">50+ Azure Data Factory</span> pipelines automating SFTP ingestion, file transformation, routing into SQL Server databases, hybrid file-plus-API workflows, and scheduled ETL operations, including revenue data feeds that flow into internal financial reporting.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Built a deployable <span className="text-purple-300 font-medium">Windows Forms (C#)</span> tool that aggregates multi-format files from distributed server locations and compiles them into structured PDF packages.</p>
+                  <p className="text-sm md:text-base">Built <span className="text-purple-300 font-medium">3+ C# Azure Function Apps</span> for encrypted file decryption, API-driven data transmission, and automated background processing on scheduled and event-driven triggers.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Built <span className="text-blue-300 font-medium">Power BI</span> financial reports leveraging SQL-sourced data to visualize spend, variance, and trend metrics for business stakeholders.</p>
+                  <p className="text-sm md:text-base">Developed full-stack applications in <span className="text-blue-300 font-medium">React/TypeScript</span>, <span className="text-purple-300 font-medium">Blazor</span> and <span className="text-purple-300 font-medium">ASP.NET Core MVC</span> with OAuth authentication, dynamic form-driven data collection, structured SQL storage, and role-based user dashboards.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-blue-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Developer and operational owner of the company&apos;s <span className="text-blue-300 font-medium">hotel revenue platform</span>, monitoring daily data flow, investigating discrepancies, and resolving issues affecting revenue reporting for hospitality accounts.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-blue-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Use <span className="text-blue-300 font-medium">SQL Server</span> daily across nearly every project, writing stored procedures and views, designing schemas and indexes, and tuning queries for performance. Built <span className="text-blue-300 font-medium">Power BI</span> financial reports over SQL-sourced data to visualize spend, variance, and trend metrics for business stakeholders.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-blue-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Work directly with business stakeholders across finance, operations, and regional teams to scope requirements, size the work, and prioritize a rotating queue of concurrent projects, translating operational problems into technical designs and demoing working software back to non-technical users.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-blue-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Use <span className="text-orange-300 font-medium">Claude Code and Codex</span> to accelerate implementation and catch issues in review. Built an agent on Claude Code, run headless as a GitHub Action, that runs platform tests whenever certain repos are pushed to main and creates GitHub issues from the results.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-blue-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Write unit tests for .NET projects, deploy applications and Azure Function Apps into Azure environments, and use <span className="text-green-300 font-medium">Azure Application Insights</span> for performance investigations, alert rules and dashboards.</p>
+                </div>
+                <div className="flex items-start space-x-3">
+                  <span className="text-blue-400 mt-1">▸</span>
+                  <p className="text-sm md:text-base">Built a deployable <span className="text-purple-300 font-medium">C# WinForms</span> utility that aggregates multi-format files from internal servers into structured PDF packages, replacing a manual assembly process.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-blue-400 mt-1">▸</span>
                   <p className="text-sm md:text-base">Maintained and extended legacy enterprise web applications built with <span className="text-purple-300 font-medium">Angular and TypeScript</span>.</p>
                 </div>
-                <div className="flex items-start space-x-3">
-                  <span className="text-blue-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Leveraged <span className="text-orange-300 font-medium">AI LLMs (primarily Claude)</span> to accelerate development, improve code documentation, and assist in architectural decision-making.</p>
-                </div>
               </div>
               
               {/* Tags */}
               <div className="flex flex-wrap gap-1 md:gap-2 mt-6">
+                <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">C# / .NET</span>
+                <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Azure Functions</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Azure Data Factory</span>
+                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">SQL Server</span>
                 <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Next.js</span>
                 <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">React</span>
-                <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Azure</span>
                 <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">TypeScript</span>
-                <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">C#</span>
+                <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Blazor</span>
                 <span className="bg-purple-600/20 text-purple-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Angular</span>
                 <span className="bg-blue-600/20 text-blue-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Power BI</span>
-                <span className="bg-orange-600/20 text-orange-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Claude</span>
+                <span className="bg-orange-600/20 text-orange-300 px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm">Claude Code</span>
               </div>
             </div>
           </div>
@@ -185,7 +212,7 @@ export default function HomePage() {
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base"><span className="text-green-300 font-medium">Sole IT and development resource</span> — owned all infrastructure (servers, email, security tooling, and company databases) while building production applications from scratch that remain in daily use today.</p>
+                  <p className="text-sm md:text-base"><span className="text-green-300 font-medium">Sole developer and IT resource</span> at an FDA-regulated medical device manufacturer. Built production applications from scratch that remain in daily use today, while owning all infrastructure including servers, databases, email, and security tooling.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
@@ -201,7 +228,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
-                  <p className="text-sm md:text-base">Digitized a paper-based <span className="text-blue-300 font-medium">Engineering Change Order (ECO)</span> process into a C#/SQL web application, eliminating physical filing and enabling structured input, editing, and reporting.</p>
+                  <p className="text-sm md:text-base">Digitized a paper-based <span className="text-blue-300 font-medium">Engineering Change Order (ECO)</span> process into a C#/SQL web application, gathering requirements from the engineering and quality users themselves and giving them structured input, editing, history, and reporting in place of physical filing.</p>
                 </div>
                 <div className="flex items-start space-x-3">
                   <span className="text-purple-400 mt-1">▸</span>
@@ -457,6 +484,14 @@ export default function HomePage() {
             <div className="flex flex-col items-center group">
               <span title=".NET" className="devicon-dotnetcore-plain text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
               <span className="text-xs md:text-sm">.NET</span>
+            </div>
+            <div className="flex flex-col items-center group">
+              <span title="Blazor" className="devicon-blazor-original text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
+              <span className="text-xs md:text-sm">Blazor</span>
+            </div>
+            <div className="flex flex-col items-center group">
+              <span title="Flask" className="devicon-flask-original text-2xl md:text-4xl mb-2 group-hover:scale-110 transition-transform"></span>
+              <span className="text-xs md:text-sm">Flask</span>
             </div>
           </div>
         </div>
