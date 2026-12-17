@@ -1,9 +1,12 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { getProjectBySlug, getAllProjectSlugs } from '@/data/projects';
+import type { CaseStudyItem } from '@/data/projects';
 import { ProjectStats } from '@/components/projects/project-stats';
-import { cn } from '@/lib/utils';
+import { TagList } from '@/components/ui/bullet-list';
+import { buttonVariants } from '@/components/ui/button';
+import { site } from '@/data/site';
 
 export function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }));
@@ -17,10 +20,38 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: 'Project Not Found' };
+  const title = `${project.title} case study`;
   return {
-    title: `${project.title} | David Maguire`,
-    description: project.shortDescription,
+    title,
+    description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: {
+      type: 'article',
+      url: `/projects/${project.slug}`,
+      title,
+      description: project.summary,
+    },
   };
+}
+
+const cardClass =
+  'rounded-xl border border-slate-800 bg-slate-900/70 p-6 md:p-8';
+const headingClass = 'mb-4 text-2xl font-bold text-white md:text-3xl';
+const bodyClass = 'text-base leading-relaxed text-slate-300 md:text-lg';
+
+function TitledItems({ items }: { items: CaseStudyItem[] }) {
+  return (
+    <div className={`${cardClass} space-y-6`}>
+      {items.map((item) => (
+        <div key={item.title}>
+          <h3 className="mb-1.5 text-lg font-semibold text-white md:text-xl">
+            {item.title}
+          </h3>
+          <p className={bodyClass}>{item.body}</p>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default async function ProjectCaseStudyPage({
@@ -32,42 +63,35 @@ export default async function ProjectCaseStudyPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const statusColors: Record<string, string> = {
-    yellow: 'bg-yellow-600/20 text-yellow-300',
-    green: 'bg-green-600/20 text-green-300',
-    gray: 'bg-gray-600/20 text-gray-300',
-  };
-
   const liveHost = project.liveUrl
     ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
     : null;
+  const { caseStudy } = project;
 
   return (
-    <main className="min-h-screen bg-gradient-to-t from-purple-900 via-indigo-800 to-black text-white">
-      <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
-        {/* Back Link */}
+    <main id="main">
+      <div className="mx-auto max-w-4xl px-4 pb-16 pt-24 md:pt-28">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8 group"
+          className="mb-8 inline-flex items-center gap-2 rounded-md text-slate-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
         >
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Back to Projects
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          Back to projects
         </Link>
 
         {/* Header */}
-        <div className="mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
-            <h1 className="text-3xl md:text-5xl font-bold">{project.title}</h1>
-            <span
-              className={cn(
-                'px-3 py-1 rounded-full text-sm font-medium w-fit',
-                statusColors[project.statusColor] ?? statusColors.gray
-              )}
-            >
-              {project.status}
-            </span>
+        <header className="mb-8">
+          <div className="mb-3 flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+              {project.title}
+            </h1>
+            {project.status === 'Live' && (
+              <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-medium text-emerald-300">
+                Live
+              </span>
+            )}
           </div>
-          <p className="text-lg md:text-xl text-gray-300 mb-6">
+          <p className="mb-6 text-lg leading-relaxed text-slate-300 md:text-xl">
             {project.shortDescription}
           </p>
           {project.liveUrl && (
@@ -75,101 +99,90 @@ export default async function ProjectCaseStudyPage({
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-gray-900 font-semibold text-base md:text-lg px-6 py-3 rounded-lg transition-colors group"
+              className={buttonVariants({ variant: 'live', size: 'lg' })}
             >
-              Visit Live App
-              <span className="text-gray-900/70 font-normal text-sm md:text-base">
-                {liveHost}
-              </span>
-              <ExternalLink className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              Visit {liveHost}
+              <ExternalLink aria-hidden="true" className="h-4 w-4" />
             </a>
           )}
-        </div>
+        </header>
 
-        {/* Stats Grid */}
         <div className="mb-12">
           <ProjectStats project={project} />
         </div>
 
-        {/* Case Study Content */}
-        <div className="space-y-10">
-          {/* The Problem */}
+        <div className="space-y-12">
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-blue-300 mb-4">
-              The Problem
-            </h2>
-            <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50">
-              <p className="text-gray-300 leading-relaxed text-base md:text-lg">
-                {project.caseStudy.problem}
-              </p>
+            <h2 className={headingClass}>The Problem</h2>
+            <div className={cardClass}>
+              <p className={bodyClass}>{caseStudy.problem}</p>
             </div>
           </section>
 
-          {/* The Approach */}
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-green-300 mb-4">
-              The Approach
-            </h2>
-            <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50 space-y-4">
-              {project.caseStudy.approach.map((paragraph, i) => (
-                <p
-                  key={i}
-                  className="text-gray-300 leading-relaxed text-base md:text-lg"
-                >
-                  {paragraph}
-                </p>
+            <h2 className={headingClass}>How It Fits Together</h2>
+            <ol className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+              {caseStudy.pipeline.map((stage, i) => (
+                <li key={stage} className="flex">
+                  <span className="flex h-full w-full items-center rounded-lg border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm text-slate-200">
+                    <span className="mr-3 text-slate-500">{i + 1}</span>
+                    {stage}
+                  </span>
+                </li>
               ))}
+            </ol>
+          </section>
+
+          <section>
+            <h2 className={headingClass}>The Approach</h2>
+            <TitledItems items={caseStudy.approach} />
+          </section>
+
+          <section>
+            <h2 className={headingClass}>Key Challenges</h2>
+            <TitledItems items={caseStudy.challenges} />
+          </section>
+
+          <section>
+            <h2 className={headingClass}>The Outcome</h2>
+            <div className={cardClass}>
+              <p className={bodyClass}>{caseStudy.outcome}</p>
             </div>
           </section>
 
-          {/* Key Challenges */}
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-purple-300 mb-4">
-              Key Challenges
-            </h2>
-            <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50">
-              <div className="space-y-4">
-                {project.caseStudy.challenges.map((challenge, i) => (
-                  <div key={i} className="flex items-start space-x-3">
-                    <span className="text-purple-400 mt-1 shrink-0">▸</span>
-                    <p className="text-gray-300 leading-relaxed text-base md:text-lg">
-                      {challenge}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <h2 className={headingClass}>Tech Stack</h2>
+            <TagList tags={project.techTags.map((t) => t.label)} />
           </section>
 
-          {/* The Outcome */}
-          <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-orange-300 mb-4">
-              The Outcome
+          {/* Where to go next */}
+          <section className={`${cardClass} text-center`}>
+            <h2 className="text-xl font-semibold text-white md:text-2xl">
+              Want to talk about this work?
             </h2>
-            <div className="bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50">
-              <p className="text-gray-300 leading-relaxed text-base md:text-lg">
-                {project.caseStudy.outcome}
-              </p>
-            </div>
-          </section>
-
-          {/* Tech Stack */}
-          <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-blue-300 mb-4">
-              Tech Stack
-            </h2>
-            <div className="flex flex-wrap gap-2 md:gap-3">
-              {project.techTags.map((tag) => (
-                <span
-                  key={tag.label}
-                  className={cn(
-                    'px-3 md:px-4 py-2 rounded-lg text-sm md:text-base font-medium',
-                    tag.colorClass
-                  )}
-                >
-                  {tag.label}
-                </span>
-              ))}
+            <p className="mt-3 text-slate-300">
+              <a
+                href={`mailto:${site.email}`}
+                className="font-medium text-white underline decoration-slate-500 underline-offset-4 hover:decoration-white"
+              >
+                {site.email}
+              </a>
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={site.resumePath}
+                download={site.resumeFileName}
+                className={buttonVariants({ variant: 'default' })}
+              >
+                Download resume
+              </a>
+              <Link
+                href="/#experience"
+                className={buttonVariants({ variant: 'outline' })}
+              >
+                See my experience
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
             </div>
           </section>
         </div>

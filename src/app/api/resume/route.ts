@@ -1,16 +1,10 @@
 import { NextResponse } from 'next/server';
-import { join } from 'path';
-import { readFileSync } from 'fs';
+import { site } from '@/data/site';
 
-export async function GET() {
-  const filePath = join(process.cwd(), 'public', 'resume.pdf'); // Adjust if you renamed it
-  const fileBuffer = readFileSync(filePath);
-
-  return new NextResponse(new Uint8Array(fileBuffer), {
-    headers: {
-      'Content-Type': 'application/pdf',
-      'Content-Disposition': 'attachment; filename="David Maguire Resume.pdf"',
-      'Cache-Control': 'no-cache',
-    },
-  });
+/**
+ * The resume used to be served from here. The site now links to the static
+ * file directly; this redirect keeps any old link to /api/resume working.
+ */
+export function GET(request: Request) {
+  return NextResponse.redirect(new URL(site.resumePath, request.url), 308);
 }

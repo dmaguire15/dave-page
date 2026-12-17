@@ -1,47 +1,20 @@
-'use client';
-
-import React, { useEffect, useState } from 'react';
 import { StatCard } from '@/components/ui/stat-card';
-import type { AtlasStats } from '@/lib/atlas-stats';
+import { fetchAtlasStats } from '@/lib/atlas-stats';
 import type { Project } from '@/data/projects';
 
-interface ProjectStatsProps {
-  project: Project;
-  /** Extra classes for each stat card (the home page card uses tighter padding). */
-  cardClassName?: string;
-}
-
 /**
- * Stats grid for a project. Any stat carrying a `liveKey` is refreshed from
- * Atlas's public API via /api/atlas-stats; the values in `projects.ts` are the
- * fallback so the grid renders immediately and still shows something sensible
- * if the API is unreachable.
+ * Stats grid for a project. Any stat carrying a `liveKey` is read from Atlas's
+ * public API on the server (cached for an hour), so the numbers are in the
+ * HTML the visitor receives. The values in `projects.ts` are the fallback when
+ * the API cannot be reached.
  */
-export function ProjectStats({ project, cardClassName }: ProjectStatsProps) {
+export async function ProjectStats({ project }: { project: Project }) {
   const hasLiveStats = project.stats.some((s) => s.liveKey);
-  const [live, setLive] = useState<AtlasStats | null>(null);
-
-  useEffect(() => {
-    if (!hasLiveStats) return;
-    let cancelled = false;
-
-    fetch('/api/atlas-stats', { signal: AbortSignal.timeout(8000) })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: AtlasStats | null) => {
-        if (!cancelled && data) setLive(data);
-      })
-      .catch(() => {
-        // Keep the fallback numbers already on screen.
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [hasLiveStats]);
+  const live = hasLiveStats ? await fetchAtlasStats() : null;
 
   return (
-    <>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+    <div>
+      <div className="grid grid-cols-3 gap-2 md:gap-4">
         {project.stats.map((stat) => (
           <StatCard
             key={stat.label}
@@ -49,15 +22,17 @@ export function ProjectStats({ project, cardClassName }: ProjectStatsProps) {
             suffix={stat.suffix}
             label={stat.label}
             format={stat.format}
-            className={cardClassName}
           />
         ))}
       </div>
       {hasLiveStats && (
-        <p className="text-xs text-gray-500 mt-2 text-center">
+        <p className="mt-2 text-xs text-slate-400">
           {live?.live ? (
             <>
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-400 mr-1.5 align-middle" />
+              <span
+                aria-hidden="true"
+                className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 align-middle"
+              />
               Live from the Atlas production API
             </>
           ) : (
@@ -65,6 +40,6 @@ export function ProjectStats({ project, cardClassName }: ProjectStatsProps) {
           )}
         </p>
       )}
-    </>
+    </div>
   );
 }

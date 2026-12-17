@@ -1,147 +1,134 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useActiveSectionObserver } from '@/hooks/use-intersection-observer';
+import { Menu, X } from 'lucide-react';
+import { useActiveSection } from '@/hooks/use-active-section';
+import { buttonVariants } from '@/components/ui/button';
+import { sections, site } from '@/data/site';
 import { cn } from '@/lib/utils';
-import { MobileMenu } from './mobile-menu';
-import { Menu } from 'lucide-react';
 
-const NAV_SECTIONS = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
-];
+const SECTION_IDS = sections.map((s) => s.id);
+const NO_SECTIONS: readonly string[] = [];
+
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400';
 
 export function NavBar() {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
-  const [isVisible, setIsVisible] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const activeSection = useActiveSection(isHomePage ? SECTION_IDS : NO_SECTIONS);
 
-  const sectionIds = useMemo(
-    () => (isHomePage ? NAV_SECTIONS.map((s) => s.id) : []),
-    [isHomePage]
-  );
-
-  const activeSection = useActiveSectionObserver(sectionIds);
-
-  // Show/hide nav based on scroll position
+  // Escape closes the mobile menu (its links close it themselves).
   useEffect(() => {
-    if (!isHomePage) {
-      setIsVisible(true);
-      return;
-    }
-
-    const handleScroll = () => {
-      setIsVisible(window.scrollY > 100);
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isHomePage]);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
-
-  const handleNavClick = (sectionId: string) => {
-    if (isHomePage) {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-    setIsMobileMenuOpen(false);
-  };
+  const linkClass = (id: string) =>
+    cn(
+      'rounded-md px-3 py-2 text-sm font-medium transition-colors',
+      focusRing,
+      isHomePage && activeSection === id
+        ? 'bg-indigo-500/10 text-indigo-300'
+        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+    );
 
   return (
-    <>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
       <nav
-        className={cn(
-          'fixed top-0 left-0 right-0 z-50 h-16',
-          'bg-gray-900/80 backdrop-blur-md border-b border-gray-700/50',
-          'transition-transform duration-300 ease-in-out',
-          isVisible ? 'translate-y-0' : '-translate-y-full'
-        )}
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4"
       >
-        <div className="max-w-6xl mx-auto h-full px-4 flex items-center justify-between">
-          {/* Left — Name */}
-          {isHomePage ? (
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="text-lg font-bold text-white hover:text-blue-300 transition-colors"
-            >
-              David Maguire
-            </button>
-          ) : (
-            <Link
-              href="/"
-              className="text-lg font-bold text-white hover:text-blue-300 transition-colors"
-            >
-              David Maguire
-            </Link>
+        <Link
+          href="/#top"
+          className={cn(
+            'rounded-md text-lg font-bold text-white hover:text-indigo-300',
+            focusRing
           )}
+        >
+          {site.name}
+        </Link>
 
-          {/* Right — Desktop Links */}
-          <div className="hidden md:flex items-center space-x-1">
-            {NAV_SECTIONS.map((section) => {
-              const isActive = activeSection === section.id;
-
-              if (isHomePage) {
-                return (
-                  <button
-                    key={section.id}
-                    onClick={() => handleNavClick(section.id)}
-                    className={cn(
-                      'px-3 py-2 rounded-md text-sm font-medium transition-colors',
-                      isActive
-                        ? 'text-blue-400 bg-blue-500/10'
-                        : 'text-gray-300 hover:text-white hover:bg-gray-800/50'
-                    )}
-                  >
-                    {section.label}
-                  </button>
-                );
+        {/* Desktop links */}
+        <div className="hidden items-center gap-1 md:flex">
+          {sections.map((section) => (
+            <Link
+              key={section.id}
+              href={`/#${section.id}`}
+              aria-current={
+                isHomePage && activeSection === section.id ? 'true' : undefined
               }
-
-              return (
-                <Link
-                  key={section.id}
-                  href={`/#${section.id}`}
-                  className="px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800/50 transition-colors"
-                >
-                  {section.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Right — Mobile Hamburger */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-800/50 transition-colors"
-            aria-label="Toggle menu"
+              className={linkClass(section.id)}
+            >
+              {section.label}
+            </Link>
+          ))}
+          <a
+            href={site.resumePath}
+            download={site.resumeFileName}
+            className={cn(
+              buttonVariants({ variant: 'outline', size: 'sm' }),
+              'ml-2'
+            )}
           >
-            <Menu className="w-6 h-6" />
-          </button>
+            Resume
+          </a>
         </div>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          className={cn(
+            'rounded-md p-2 text-slate-300 hover:bg-slate-800 hover:text-white md:hidden',
+            focusRing
+          )}
+        >
+          {menuOpen ? (
+            <X aria-hidden="true" className="h-6 w-6" />
+          ) : (
+            <Menu aria-hidden="true" className="h-6 w-6" />
+          )}
+        </button>
       </nav>
 
-      {/* Mobile Menu */}
-      <MobileMenu
-        isOpen={isMobileMenuOpen}
-        onClose={() => setIsMobileMenuOpen(false)}
-        sections={NAV_SECTIONS}
-        activeSection={activeSection}
-        isHomePage={isHomePage}
-        onNavClick={handleNavClick}
-      />
-    </>
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        hidden={!menuOpen}
+        className="border-t border-slate-800 bg-slate-950 md:hidden"
+      >
+        <div className="mx-auto flex max-w-4xl flex-col gap-1 px-4 py-3">
+          {sections.map((section) => (
+            <Link
+              key={section.id}
+              href={`/#${section.id}`}
+              onClick={() => setMenuOpen(false)}
+              className={cn(linkClass(section.id), 'py-3 text-base')}
+            >
+              {section.label}
+            </Link>
+          ))}
+          <a
+            href={site.resumePath}
+            download={site.resumeFileName}
+            onClick={() => setMenuOpen(false)}
+            className={cn(linkClass('resume'), 'py-3 text-base')}
+          >
+            Download resume
+          </a>
+        </div>
+      </div>
+    </header>
   );
 }

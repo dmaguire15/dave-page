@@ -1,54 +1,37 @@
-'use client';
-
-import React, { useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { useIntersectionObserver } from '@/hooks/use-intersection-observer';
-import { useCountUp } from '@/hooks/use-count-up';
 import { formatCompact } from '@/lib/atlas-stats';
 
 interface StatCardProps {
   value: number;
-  suffix: string;
+  suffix?: string;
   label: string;
-  /** 'compact' abbreviates large numbers (1745341 -> "1.7M"). */
+  /** 'compact' abbreviates large numbers (2069740 -> "2.0M"). */
   format?: 'plain' | 'compact';
   className?: string;
 }
 
 export function StatCard({
   value,
-  suffix,
+  suffix = '',
   label,
   format = 'plain',
   className,
 }: StatCardProps) {
-  const { ref, isIntersecting } = useIntersectionObserver({
-    threshold: 0.5,
-    triggerOnce: true,
-  });
-  const { count, start, isComplete } = useCountUp({ end: value, duration: 1500 });
-
-  useEffect(() => {
-    if (isIntersecting) start();
-  }, [isIntersecting, start]);
-
   const display =
-    format === 'compact' ? formatCompact(count) : count.toLocaleString();
+    format === 'compact' ? formatCompact(value) : value.toLocaleString('en-US');
 
   return (
     <div
-      ref={ref}
       className={cn(
-        'bg-gray-800/50 rounded-xl p-4 md:p-6 backdrop-blur-sm border border-gray-700/50',
-        'hover:border-green-500/50 transition-all duration-300 text-center',
+        'rounded-lg border border-slate-800 bg-slate-950/60 p-4 text-center',
         className
       )}
     >
-      <div className="text-3xl md:text-4xl font-bold text-green-400">
+      <div className="text-2xl font-bold text-emerald-400 md:text-3xl">
         {display}
-        {isComplete ? suffix : ''}
+        {suffix}
       </div>
-      <div className="text-sm md:text-base text-gray-400 mt-1">{label}</div>
+      <div className="mt-1 text-sm text-slate-400">{label}</div>
     </div>
   );
 }

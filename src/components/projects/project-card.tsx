@@ -1,96 +1,65 @@
-import React from 'react';
-import { cn } from '@/lib/utils';
+import Link from 'next/link';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { ProjectStats } from '@/components/projects/project-stats';
-import { ExternalLink } from 'lucide-react';
+import { TagList } from '@/components/ui/bullet-list';
+import { buttonVariants } from '@/components/ui/button';
 import type { Project } from '@/data/projects';
 
-interface ProjectCardProps {
-  project: Project;
-}
-
-export function ProjectCard({ project }: ProjectCardProps) {
-  const statusColors: Record<string, string> = {
-    yellow: 'bg-yellow-600/20 text-yellow-300',
-    green: 'bg-green-600/20 text-green-300',
-    gray: 'bg-gray-600/20 text-gray-300',
-  };
-
-  const borderColors: Record<string, string> = {
-    green: 'hover:border-green-500/50',
-    blue: 'hover:border-blue-500/50',
-    purple: 'hover:border-purple-500/50',
-  };
+export function ProjectCard({ project }: { project: Project }) {
+  const liveHost = project.liveUrl
+    ? project.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+    : null;
 
   return (
-    <div className="relative">
-      <div
-        className={cn(
-          'bg-gray-800/50 rounded-xl p-6 md:p-8 backdrop-blur-sm border border-gray-700/50 transition-all duration-300',
-          borderColors[project.accentColor] ?? 'hover:border-green-500/50'
+    <article className="rounded-xl border border-slate-800 bg-slate-900/70 p-6 md:p-8">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+        <div>
+          <h3 className="text-xl font-bold text-white md:text-2xl">
+            {project.title}
+          </h3>
+          <p className="mt-1 text-sm text-slate-400 md:text-base">
+            {project.language}
+          </p>
+        </div>
+        {project.status === 'Live' && (
+          <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-sm font-medium text-emerald-300">
+            Live
+          </span>
         )}
-      >
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
-          <div>
-            <h3 className="text-xl md:text-2xl font-bold text-green-300 mb-1">
-              {project.title}
-            </h3>
-            <h4 className="text-lg md:text-xl text-gray-300 mb-2">
-              {project.language}
-            </h4>
-          </div>
-          <div className="flex items-center space-x-2">
-            <span
-              className={cn(
-                'px-3 py-1 rounded-full text-sm font-medium',
-                statusColors[project.statusColor] ?? statusColors.gray
-              )}
-            >
-              {project.status}
-            </span>
-          </div>
-        </div>
-
-        {/* Description */}
-        <p className="text-sm md:text-base text-gray-300 mb-6">
-          {project.shortDescription}
-        </p>
-
-        {/* Stats Grid */}
-        <div className="mb-6">
-          <ProjectStats project={project} cardClassName="p-3 md:p-4" />
-        </div>
-
-        {/* Tech Tags */}
-        <div className="flex flex-wrap gap-1 md:gap-2 mb-6">
-          {project.techTags.map((tag) => (
-            <span
-              key={tag.label}
-              className={cn(
-                'px-2 md:px-3 py-1 rounded-lg text-xs md:text-sm',
-                tag.colorClass
-              )}
-            >
-              {tag.label}
-            </span>
-          ))}
-        </div>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-gray-900 font-semibold text-sm md:text-base px-5 py-2.5 rounded-lg transition-colors group"
-            >
-              Visit Live App
-              <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-          )}
-        </div>
       </div>
-    </div>
+
+      <p className="mb-6 text-sm leading-relaxed text-slate-300 md:text-base">
+        {project.summary}
+      </p>
+
+      <div className="mb-6">
+        <ProjectStats project={project} />
+      </div>
+
+      <div className="mb-6">
+        <TagList tags={project.techTags.map((t) => t.label)} />
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        <Link
+          href={`/projects/${project.slug}`}
+          className={buttonVariants({ variant: 'default' })}
+        >
+          Read the case study
+          <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        </Link>
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: 'live' })}
+          >
+            Visit {liveHost}
+            <ExternalLink aria-hidden="true" className="h-4 w-4" />
+          </a>
+        )}
+      </div>
+    </article>
   );
 }
