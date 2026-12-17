@@ -7,8 +7,8 @@
  * involved, so nothing sensitive ships with this site. The authenticated
  * `/admin/db-stats` endpoint is deliberately NOT used for that reason.
  *
- * Everything is fetched server-side and cached, so a visitor's browser only
- * ever sees three integers.
+ * Everything is fetched server-side while the page is rendered and cached for
+ * an hour, so a visitor's browser never calls Atlas at all.
  */
 
 export interface AtlasStats {
@@ -54,6 +54,8 @@ async function getJson<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${ATLAS_API_BASE}${path}`, {
       headers: { Accept: 'application/json' },
+      // A slow Atlas must never hold up this site's page render.
+      signal: AbortSignal.timeout(5000),
       next: { revalidate: REVALIDATE_SECONDS },
     });
     if (!res.ok) return null;

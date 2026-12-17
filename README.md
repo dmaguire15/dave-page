@@ -1,84 +1,55 @@
 # David Maguire's Website
 
-Welcome to my website's README! This website showcases my professional experience as a Software Engineer, Backend Specialist, and Full Stack Developer. It's written using the Next.js framework utilizing Typescript and Tailwind CSS. 
-
-## Link to Website
-
-Visit my website here: *David-Maguire.com*
+My personal site: who I am, what I've built, and how to reach me. Live at [david-maguire.com](https://david-maguire.com).
 
 ## Tech Stack
 
-### Frontend
-- **Next.js 15.3.3** - React framework with App Router
-- **React 19** - UI library
-- **TypeScript** - Type-safe JavaScript
-- **Tailwind CSS** - Utility-first CSS framework
-- **Lucide React** - Icon library
+- **Next.js 16** (App Router) with **React 19** and **TypeScript**
+- **Tailwind CSS 3**
+- **Lucide React** for icons
 
-### Tools
-- **VS Code** - Primary IDE
-- **Git** - Version control
-- **ESLint** - Code linting
-- **Turbopack** - Fast bundler
+## How it is put together
 
-## Project Structure
+The pages are server components that are built as static HTML and refreshed hourly. The only client-side code is the nav bar and the "show more" toggles.
 
 ```
 dave-page/
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx          # Main portfolio page
-│   │   ├── layout.tsx        # App layout
-│   │   ├── globals.css       # Global styles
-│   │   └── api/
-│   │       └── resume/       # Resume download endpoint
-│   └── components/
-│       ├── ui/
-│       │   └── button.tsx    # Reusable button component
-│       └── navigation/       # Navigation components
-├── public/
-│   ├── davepic.png          # Profile photo
-│   └── resume.pdf           # Downloadable resume
-└── README.md
+│   │   ├── page.tsx               # Home page
+│   │   ├── layout.tsx             # Shell, metadata, nav and footer
+│   │   ├── projects/[slug]/       # Project case study
+│   │   ├── opengraph-image.tsx    # Link preview card
+│   │   ├── robots.ts, sitemap.ts
+│   │   └── api/resume/            # Redirect kept for old resume links
+│   ├── components/                # Nav, project card, job card, small UI pieces
+│   ├── data/
+│   │   ├── site.ts                # Name, links, nav sections
+│   │   ├── experience.ts          # Jobs, skills, education
+│   │   └── projects.ts            # Project card and case study text
+│   └── lib/atlas-stats.ts         # Live numbers from the Atlas Openings public API
+└── public/
+    ├── profile.jpg
+    └── resume.pdf
 ```
+
+To change what the site says, edit the files in `src/data/`. The pages only lay that content out.
 
 ## Getting Started
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/dmaguire15/dave-page.git
-   cd dave-page
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Run development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open in browser**
-   Navigate to [http://localhost:3000]
-
-### Build for Production
+Needs Node.js 20.9 or newer.
 
 ```bash
-npm run build
-npm start
+git clone https://github.com/dmaguire15/dave-page.git
+cd dave-page
+npm install
+npm run dev
 ```
 
-## License
+Then open http://localhost:3000.
 
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
+```bash
+npm run lint     # ESLint
+npm run build    # production build
+npm start        # serve the production build
+```
